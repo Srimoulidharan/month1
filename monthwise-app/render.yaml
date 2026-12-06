@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: monthwise
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DATABASE_URL
+        sync: false   # paste your Neon connection string in the Render dashboard

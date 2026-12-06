@@ -1,0 +1,204 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Monthwise</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--ink:#16302b;--mut:#5f736e;--line:#e1e9e6;--acc:#0f766e;--ok:#2f8f5b;--warn:#d98a0b;--bad:#c0392b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:'Bricolage Grotesque',Figtree,sans-serif;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+.card{background:var(--card);border-radius:18px;box-shadow:0 1px 2px rgba(22,48,43,.06),0 6px 20px rgba(22,48,43,.05);padding:18px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#e6f0ee;color:var(--acc)}.btn.sm{padding:5px 11px;font-size:13px;border-radius:9px}.btn.red{background:#fbe9e6;color:var(--bad)}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fff}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:12px 0 4px}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:8px}.mut{color:var(--mut)}.sm{font-size:13px}
+.auth{max-width:400px;margin:6vh auto;padding:16px}.auth .brand{font-size:30px;color:var(--acc);margin-bottom:4px}
+.tabs{display:flex;gap:6px;margin:16px 0 4px}.tabs button{flex:1;border:0;background:#eef3f1;padding:8px;border-radius:10px;cursor:pointer;font-weight:600;color:var(--mut)}.tabs .on{background:var(--acc);color:#fff}
+.shell{display:grid;grid-template-columns:210px 1fr;min-height:100vh}
+.side{background:#fff;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.side .brand{font-size:24px;color:var(--acc);padding:0 10px 18px}
+.nav{border:0;background:none;text-align:left;padding:10px 12px;border-radius:11px;cursor:pointer;font-weight:500;color:var(--mut)}
+.nav.on{background:#e6f0ee;color:var(--acc);font-weight:600}
+main{padding:22px clamp(14px,3vw,34px) 40px;max-width:1100px;width:100%}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:20px}
+.top h1{font-size:26px}.msel{display:flex;gap:6px;align-items:center}.msel input{width:auto}.msel button{width:38px;height:38px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
+.big{font:700 28px 'Bricolage Grotesque',sans-serif;margin:6px 0 2px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.bar{height:8px;background:#e9f0ee;border-radius:9px;overflow:hidden;margin:10px 0 8px}.bar i{display:block;height:100%;border-radius:9px;transition:width .4s}
+.ribbon{display:flex;height:16px;border-radius:9px;overflow:hidden;gap:2px;margin:12px 0 10px}.ribbon i{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mut)}.legend b{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.tx{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.tag{font-size:12px;background:#eef3f1;border-radius:20px;padding:2px 9px;color:var(--mut);white-space:nowrap}
+.day{font-weight:600;margin:18px 0 2px;color:var(--mut);font-size:13px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}.filters>*{flex:1;min-width:150px}
+.brow{display:grid;grid-template-columns:1fr 110px 110px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+#modal{position:fixed;inset:0;background:rgba(16,32,28,.45);display:none;align-items:center;justify-content:center;padding:14px;z-index:20}
+#modal.on{display:flex}#modal .card{width:100%;max-width:460px;max-height:92vh;overflow:auto}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}#toast.on{opacity:1}
+.chart{display:flex;align-items:flex-end;gap:10px;height:170px;margin-top:10px}.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mut)}.chart span{display:flex;gap:3px;align-items:flex-end;height:130px;width:100%;justify-content:center}.chart i{width:40%;border-radius:6px 6px 0 0;min-height:2px}
+@media(max-width:760px){.shell{display:block}.side{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:10;border-top:1px solid var(--line);border-right:0;overflow-x:auto}.side .brand,.side .lo{display:none}.nav{padding:8px 11px;font-size:13px;white-space:nowrap}main{padding-bottom:90px}.brow{grid-template-columns:1fr 90px 90px}}
+</style></head><body><div id="app"></div><div id="modal"></div><div id="toast"></div>
+<script>
+const CATS=['PG Rent','Food','Travel','Medical','Mobile & Bills','Shopping & Personal','Miscellaneous','Savings'];
+const COL=['#0f766e','#d98a0b','#3b82a0','#b9473a','#6b7bb8','#a8579a','#8a9a5b','#2f8f5b'];
+const PAY=['UPI','Cash','Debit Card','Credit Card','Net Banking'];
+const PAGES=['Overview','Expenses','Budget','Reports','Savings','Settings'];
+const mem={};const $=s=>document.querySelector(s);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return k in mem?mem[k]:d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){mem[k]=v}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=p=>(p<0?'-':'')+'₹'+(Math.abs(p)/100).toLocaleString('en-IN',{minimumFractionDigits:p%100?2:0,maximumFractionDigits:2});
+const ymOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const label=ym=>{const[y,m]=ym.split('-');return new Date(y,m-1,1).toLocaleString('en-IN',{month:'long',year:'numeric'})};
+const shift=(ym,n)=>{const[y,m]=ym.split('-');return ymOf(new Date(y,m-1+n,1))};
+const S={user:null,data:null,month:ymOf(new Date()),page:'Overview',q:'',cat:''};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+function save(){}
+async function api(p,m='GET',b){const r=await fetch('/api'+p,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined,credentials:'same-origin'});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||'Request failed.');return j}
+async function reload(){S.data=await api('/me')}
+const pwOk=p=>p.length>=8&&/[a-z]/.test(p)&&/[A-Z]/.test(p)&&/\d/.test(p);
+const PWMSG='Password needs 8+ characters with an uppercase letter, a lowercase letter and a number.';
+const mailOk=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+async function login(d){S.user=d.email;S.data=d;S.page='Overview';render();if(!S.data.name)setup()}
+/* ---------- auth ---------- */
+let RESET=new URLSearchParams(location.search).get('reset')||'',tab=RESET?'fp':'in';
+function authView(){const t=(k,n)=>`<button class="${tab==k?'on':''}" onclick="tab='${k}';render()">${n}</button>`;
+let f='';
+if(tab=='in')f=`<label>Email ID</label><input id="e" type="email" autocomplete="username"><label>Password</label><input id="p" type="password" autocomplete="current-password"><div class="err" id="er"></div><button class="btn" style="width:100%" onclick="doLogin()">Log in</button><p class="sm mut" style="text-align:center"><a href="#" onclick="tab='fp';render();return false">Forgot password?</a></p>`;
+if(tab=='up')f=`<label>Email ID</label><input id="e" type="email" autocomplete="username"><label>Password</label><input id="p" type="password" autocomplete="new-password"><label>Confirm password</label><input id="p2" type="password" autocomplete="new-password"><div class="err" id="er"></div><button class="btn" style="width:100%" onclick="doReg()">Create account</button>`;
+if(tab=='fp')f=RESET?`<label>New password</label><input id="p" type="password" autocomplete="new-password"><label>Confirm new password</label><input id="p2" type="password" autocomplete="new-password"><div class="err" id="er"></div><button class="btn" style="width:100%" onclick="doReset()">Set new password</button>`:`<label>Registered email ID</label><input id="e" type="email"><div class="err" id="er"></div><button class="btn" style="width:100%" onclick="doForgot()">Create reset link</button>`;
+$('#app').innerHTML=`<div class="auth card"><div class="brand">Monthwise</div><div class="mut">Your salary, split and spent month by month.</div><div class="tabs">${t('in','Log in')}${t('up','Create account')}</div>${f}</div>`}
+const err=m=>{$('#er').textContent=m};
+async function doLogin(){try{login(await api('/login','POST',{email:$('#e').value,password:$('#p').value}))}catch(x){err(x.message)}}
+async function doReg(){const e=$('#e').value.trim().toLowerCase(),p=$('#p').value;
+if(!mailOk(e))return err('Enter a valid email address.');if(!pwOk(p))return err(PWMSG);if(p!==$('#p2').value)return err('Passwords do not match.');
+try{login(await api('/register','POST',{email:e,password:p}))}catch(x){err(x.message)}}
+async function doForgot(){try{await api('/forgot','POST',{email:$('#e').value});$('#er').style.color='var(--ok)';$('#er').textContent='If this email is registered, a reset link has been created. Open it to choose a new password.'}catch(x){err(x.message)}}
+async function doReset(){const p=$('#p').value;if(!pwOk(p))return err(PWMSG);if(p!==$('#p2').value)return err('Passwords do not match.');
+try{await api('/reset','POST',{token:RESET,password:p});RESET='';history.replaceState(null,'',location.pathname);tab='in';render();toast('Password updated. Log in with the new one.')}catch(x){err(x.message)}}
+async function logout(){try{await api('/logout','POST',{})}catch(x){}S.user=null;S.data=null;tab='in';render()}
+/* ---------- finance logic (all money in paise) ---------- */
+const OTH=CATS.slice(1);
+function calc(sal,rent,pct){
+if(!(sal>0))return{err:'Enter a monthly salary above ₹0.'};
+if(rent<0||rent>sal)return{err:'PG rent must be between ₹0 and the monthly salary.'};
+const rp=rent/sal*100,sum=OTH.reduce((a,c)=>a+(pct[c]||0),0),total=rp+sum,left=100-total,ok=Math.abs(left)<0.005;
+if(OTH.some(c=>pct[c]<0))return{err:'Percentages cannot be negative.'};
+let alloc=null;
+if(ok){const pool=sal-rent;alloc={'PG Rent':rent};
+if(sum>0){const raw=OTH.map(c=>pool*pct[c]/sum),fl=raw.map(Math.floor);let rem=pool-fl.reduce((a,b)=>a+b,0);
+raw.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,rem).forEach(([,i])=>fl[i]++);OTH.forEach((c,i)=>alloc[c]=fl[i])}
+else OTH.forEach(c=>alloc[c]=0)}
+return{rp,sum,total,left,ok,alloc}}
+const M=()=>S.data.months[S.month]||null;
+const spentIn=ym=>S.data.expenses.filter(e=>e.date.slice(0,7)==ym);
+const sumBy=(list,c)=>list.filter(e=>e.cat==c).reduce((a,e)=>a+e.amt,0);
+function prevCfg(){const k=Object.keys(S.data.months).filter(k=>k<S.month&&S.data.months[k].saved).sort().pop();return k?S.data.months[k]:null}
+const SPEND=CATS.slice(0,7);
+function sv(k){const m=S.data.months[k];if(!m||!m.saved)return null;const ex=spentIn(k),ended=k<ymOf(new Date());let over=0,unused=0;SPEND.forEach(c=>{const d=m.alloc[c]-sumBy(ex,c);if(d<0)over-=d;else unused+=d});const plan=m.alloc.Savings;return{plan,over,unused,ended,net:plan-over+(ended?unused:0)}}
+/* ---------- shell ---------- */
+function render(){if(!S.user)return authView();
+const name=S.data.name?esc(S.data.name):'there';
+$('#app').innerHTML=`<div class="shell"><aside class="side"><div class="brand">Monthwise</div>${PAGES.map(p=>`<button class="nav ${S.page==p?'on':''}" onclick="S.page='${p}';render()">${p}</button>`).join('')}<button class="nav lo" style="margin-top:auto" onclick="logout()">Log out</button></aside><main>
+<div class="top"><div><h1>Good to see you, ${name}</h1><div class="mut">${label(S.month)}</div></div>
+<div class="row" style="gap:10px;flex-wrap:wrap"><div class="msel"><button aria-label="Previous month" onclick="go(-1)">‹</button><input type="month" value="${S.month}" onchange="if(this.value){S.month=this.value;render()}" aria-label="Month"><button aria-label="Next month" onclick="go(1)">›</button></div><button class="btn" onclick="expForm()">+ Add expense</button></div></div>
+${({Overview,Expenses,Budget,Reports,Savings,Settings})[S.page]()}</main></div>`;
+if(S.page=='Budget')live()}
+const go=n=>{S.month=shift(S.month,n);render()};
+function modal(h){const m=$('#modal');m.innerHTML=`<div class="card" role="dialog">${h}</div>`;m.classList.add('on')}
+const close=()=>$('#modal').classList.remove('on');
+$('#modal').addEventListener('click',e=>{if(e.target.id=='modal'&&S.data&&S.data.name)close()});
+/* ---------- setup ---------- */
+function setup(){modal(`<h2>Welcome to Monthwise</h2><p class="mut">Three details to start. You can change them later.</p><label>Your name</label><input id="s-n"><label>Monthly salary for ${label(S.month)} (₹)</label><input id="s-s" type="number" min="1" step="0.01"><label>Fixed PG rent (₹)</label><input id="s-r" type="number" min="0" step="0.01"><div class="err" id="er"></div><button class="btn" style="width:100%" onclick="doSetup()">Continue to budget split</button>`)}
+async function doSetup(){const n=$('#s-n').value.trim(),s=Math.round($('#s-s').value*100),r=Math.round(($('#s-r').value||0)*100);
+if(!n)return err('Enter your name.');if(!(s>0))return err('Enter a salary above ₹0.');if(r<0||r>s)return err('Rent must be between ₹0 and your salary.');
+try{await api('/profile','PUT',{name:n});await api('/months/'+S.month,'PUT',{salary:s,rent:r,pct:{},saved:false});await reload();close();S.page='Budget';render()}catch(x){err(x.message)}}
+/* ---------- overview ---------- */
+const stat=(sp,al)=>al<=0?(sp>0?'bad':'ok'):sp>al?'bad':sp>=al*.8?'warn':'ok';
+const stCol={ok:'var(--ok)',warn:'var(--warn)',bad:'var(--bad)'};
+function Overview(){const m=M(),ex=spentIn(S.month),tot=ex.reduce((a,e)=>a+e.amt,0),sal=m?m.salary:0;
+const rem=(m&&m.saved?sal-m.alloc.Savings:sal)-tot;
+let body='';
+if(!m||!m.saved)body=`<div class="card"><h3>Set your budget split</h3><p class="mut">${m?'Your salary is set, but the split is not saved for this month yet.':'No salary or split for '+label(S.month)+' yet.'} Divide your salary across categories to track each one.</p><button class="btn" onclick="S.page='Budget';render()">Open Budget</button></div>`;
+else body=`<div class="card" style="margin-bottom:18px"><div class="row"><h3>Where ${label(S.month)} goes</h3><span class="mut sm">Split totals 100%</span></div><div class="ribbon">${CATS.map((c,i)=>`<i style="flex:${m.alloc[c]};background:${COL[i]}" title="${esc(c)}"></i>`).join('')}</div><div class="legend">${CATS.map((c,i)=>`<span><b style="background:${COL[i]}"></b>${esc(c)}</span>`).join('')}</div></div><div class="cats">${SPEND.map(c=>catCard(c,m,ex)).join('')}${saveCard(m)}</div>`;
+const recent=ex.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,5);
+return `<div class="grid3">
+<div class="card"><div class="mut sm">Monthly salary</div><div class="big">${m?fmt(sal):'Not set'}</div><button class="btn ghost sm" onclick="salForm()">${m?'Edit salary':'Enter salary'}</button></div>
+<div class="card"><div class="mut sm">Budget remaining</div><div class="big ${rem<0?'bad':''}">${fmt(rem)}</div><div class="mut sm">${m&&m.saved?'After '+fmt(m.alloc.Savings)+' set aside for savings':'Salary − expenses'}</div></div>
+<div class="card"><div class="mut sm">Monthly expenses</div><div class="big">${fmt(tot)}</div><div class="mut sm">${ex.length} transaction${ex.length==1?'':'s'}</div></div></div>${body}
+${recent.length?`<div class="card" style="margin-top:18px"><div class="row"><h3>Recent expenses</h3><button class="btn ghost sm" onclick="S.page='Expenses';render()">See all</button></div>${recent.map(txRow).join('')}</div>`:''}`}
+function catCard(c,m,ex){const i=CATS.indexOf(c),al=m.alloc[c],sp=sumBy(ex,c),st=stat(sp,al),w=al>0?Math.min(100,sp/al*100):(sp>0?100:0);
+const pc=m.salary?(al/m.salary*100):0;
+return `<div class="card"><div class="row"><b>${esc(c)}</b><span class="tag">${pc.toFixed(1).replace(/\.0$/,'')}%</span></div><div class="bar"><i style="width:${w}%;background:${stCol[st]}"></i></div>
+<div class="row sm"><span class="mut">Budget</span><b>${fmt(al)}</b></div><div class="row sm"><span class="mut">Spent</span><b>${fmt(sp)}</b></div><div class="row sm"><span class="mut">${al-sp<0?'Over by':'Remaining'}</span><b class="${st}">${fmt(Math.abs(al-sp))}</b></div></div>`}
+function saveCard(m){const s=sv(S.month),st=s.net<0?'bad':s.over>0?'warn':'ok',w=s.plan>0?Math.min(100,s.over/s.plan*100):(s.over>0?100:0),pc=m.salary?s.plan/m.salary*100:0;
+return `<div class="card"><div class="row"><b>Savings</b><span class="tag">${pc.toFixed(1).replace(/\.0$/,'')}%</span></div><div class="bar"><i style="width:${w}%;background:${stCol[st]}"></i></div><div class="row sm"><span class="mut">Planned</span><b>${fmt(s.plan)}</b></div><div class="row sm"><span class="mut">Used for overspending</span><b class="${s.over?'bad':''}">${fmt(-s.over)}</b></div><div class="row sm"><span class="mut">${s.ended?'Unused budget added':'Unused so far (added at month end)'}</span><b class="ok">+${fmt(s.unused)}</b></div><div class="row sm"><span class="mut">Savings this month</span><b class="${st}">${fmt(s.net)}</b></div></div>`}
+function salForm(){const m=M(),c=prevCfg();modal(`<h2>Salary for ${label(S.month)}</h2><label>Monthly salary (₹)</label><input id="sl" type="number" min="1" step="0.01" value="${m?m.salary/100:''}"><div class="err" id="er"></div><p class="sm mut">Other months are not affected.${m&&m.saved?' Your saved split keeps PG rent fixed and scales the other percentages to fill 100%.':''}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" onclick="close()">Cancel</button><button class="btn" onclick="saveSal()">Save salary</button></div>`)}
+async function saveSal(){const s=Math.round($('#sl').value*100);if(!(s>0))return err('Enter a salary above ₹0.');
+let m=M();if(!m){const c=prevCfg();m={salary:s,rent:c?c.rent:0,pct:c?{...c.pct}:{},alloc:null,saved:false};S.data.months[S.month]=m}
+else{if(m.rent>s)return err('Salary cannot be lower than the fixed PG rent ('+fmt(m.rent)+').');
+if(m.saved){const old=OTH.reduce((a,c)=>a+m.pct[c],0),target=100-m.rent/s*100,pct={};OTH.forEach(c=>pct[c]=old>0?m.pct[c]*target/old:0);const r=calc(s,m.rent,pct);if(!r.ok&&old>0)return err('Could not rebalance the split. Adjust it on the Budget page.');m.pct=pct;m.alloc=r.alloc}
+m.salary=s}
+try{await api('/months/'+S.month,'PUT',{salary:m.salary,rent:m.rent,pct:m.pct,saved:m.saved});await reload();close();render();toast('Salary saved')}catch(x){await reload();err(x.message)}}
+/* ---------- expenses ---------- */
+const txRow=e=>`<div class="tx"><div><b>${esc(e.name)}</b><div class="mut sm">${esc(e.pay)}${e.notes?' · '+esc(e.notes):''}</div></div><div><span class="tag">${esc(e.cat)}</span></div><div style="text-align:right"><b>${fmt(e.amt)}</b><div><a href="#" class="sm" onclick="expForm(${e.id});return false">Edit</a> <a href="#" class="sm bad" onclick="del(this,${e.id});return false">Delete</a></div></div></div>`;
+async function del(a,id){if(a.dataset.arm){try{await api('/expenses/'+id,'DELETE');await reload();render();toast('Expense deleted')}catch(x){toast(x.message)}}else{a.dataset.arm=1;a.textContent='Confirm?'}}
+function Expenses(){const q=S.q.toLowerCase(),ex=spentIn(S.month).filter(e=>(!S.cat||e.cat==S.cat)&&(!q||(e.name+e.notes).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+let h='',d='';ex.forEach(e=>{if(e.date!=d){d=e.date;h+=`<div class="day">${new Date(d+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}</div>`}h+=txRow(e)});
+return `<div class="filters"><input placeholder="Search expenses" value="${esc(S.q)}" oninput="S.q=this.value;keep(this)"><select onchange="S.cat=this.value;render()"><option value="">All categories</option>${SPEND.map(c=>`<option ${S.cat==c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+<div class="card">${h||`<p class="mut">No expenses found for ${label(S.month)}. Use Add expense to record one.</p>`}<div class="row sm" style="border-top:1px solid var(--line);padding-top:10px;margin-top:8px"><span class="mut">${ex.length} shown</span><b>${fmt(ex.reduce((a,e)=>a+e.amt,0))}</b></div></div>`}
+function keep(i){const p=i.selectionStart;render();const n=$('.filters input');n.focus();n.setSelectionRange(p,p)}
+function expForm(id){const e=id?S.data.expenses.find(x=>x.id==id):null,td=ymOf(new Date())==S.month?new Date().toISOString().slice(0,10):S.month+'-01';
+const t=new Date();const today=ymOf(t)==S.month?`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`:S.month+'-01';
+modal(`<h2>${e?'Edit':'Add'} expense</h2><label>Description</label><input id="x-n" value="${e?esc(e.name):''}"><label>Amount (₹)</label><input id="x-a" type="number" min="0.01" step="0.01" value="${e?e.amt/100:''}"><label>Category</label><select id="x-c">${SPEND.map(c=>`<option ${e&&e.cat==c?'selected':''}>${esc(c)}</option>`).join('')}</select><label>Date</label><input id="x-d" type="date" value="${e?e.date:today}"><label>Payment method</label><select id="x-p">${PAY.map(c=>`<option ${e&&e.pay==c?'selected':''}>${c}</option>`).join('')}</select><label>Notes (optional)</label><textarea id="x-t" rows="2">${e?esc(e.notes):''}</textarea><div class="err" id="er"></div><div class="row" style="justify-content:flex-end"><button class="btn ghost" onclick="close()">Cancel</button><button class="btn" onclick="saveExp(${id||0})">${e?'Save changes':'Add expense'}</button></div>`)}
+async function saveExp(id){const n=$('#x-n').value.trim(),a=Math.round($('#x-a').value*100),d=$('#x-d').value;
+if(!n)return err('Enter a description.');if(!(a>0))return err('Amount must be greater than ₹0.');if(!d)return err('Pick a date.');
+const o={name:n,amt:a,cat:$('#x-c').value,date:d,pay:$('#x-p').value,notes:$('#x-t').value.trim()};
+try{await api(id?'/expenses/'+id:'/expenses',id?'PUT':'POST',o);await reload()}catch(x){return err(x.message)}
+close();S.month=d.slice(0,7);render();toast(id?'Expense updated':'Expense added to '+label(S.month))}
+/* ---------- budget ---------- */
+function Budget(){const m=M(),c=m||prevCfg()||{},sal=m?m.salary:(c.salary||''),rent=c.rent??'';
+return `<div class="card"><h3>Budget split for ${label(S.month)}</h3><p class="mut sm">PG rent is a fixed amount; its percentage is worked out from your salary. Everything together must total exactly 100%.${!m&&c.salary?' Prefilled from your last saved month.':''}</p>
+<div class="grid3" style="margin:6px 0"><div><label>Monthly salary (₹)</label><input id="b-sal" type="number" min="0" step="0.01" value="${sal===''?'':sal/100}" oninput="live()"></div><div><label>Fixed PG rent (₹)</label><input id="b-rent" type="number" min="0" step="0.01" value="${rent===''?'':rent/100}" oninput="live()"></div></div>
+<div class="brow sm mut"><span>Category</span><span>Percent</span><span style="text-align:right">Amount</span></div>
+<div class="brow"><b>PG Rent</b><span id="b-rp" class="mut">0%</span><span id="a-0" style="text-align:right"></span></div>
+${OTH.map((k,i)=>`<div class="brow"><b>${esc(k)}</b><input type="number" min="0" step="0.01" data-c="${esc(k)}" value="${c.pct&&c.pct[k]!=null?+(+c.pct[k].toFixed(4)):''}" oninput="live()" aria-label="${esc(k)} percent"><span id="a-${i+1}" style="text-align:right"></span></div>`).join('')}
+<div class="brow" style="background:#f4f7f6;border-radius:10px;padding:10px"><b>Total</b><b id="b-tot"></b><span id="b-amt" style="text-align:right"></span></div>
+<div id="b-msg" class="err" style="font-size:14px"></div><button id="b-save" class="btn" onclick="saveSplit()">Save profile split</button></div>`}
+function readB(){const sal=Math.round(($('#b-sal').value||0)*100),rent=Math.round(($('#b-rent').value||0)*100),pct={};document.querySelectorAll('[data-c]').forEach(i=>pct[i.dataset.c]=+i.value||0);return{sal,rent,pct,r:calc(sal,rent,pct)}}
+function live(){const{sal,rent,pct,r}=readB();const msg=$('#b-msg'),btn=$('#b-save');
+$('#b-rp').textContent=sal>0?(rent/sal*100).toFixed(2).replace(/\.?0+$/,'')+'%':'0%';
+OTH.forEach((c,i)=>$('#a-'+(i+1)).textContent=sal>0?fmt(r.alloc?r.alloc[c]:Math.round(sal*pct[c]/100)):'');
+$('#a-0').textContent=fmt(rent);
+if(r.err){msg.style.color='var(--bad)';msg.textContent=r.err;btn.disabled=true;$('#b-tot').textContent='';$('#b-amt').textContent='';return}
+const t=+r.total.toFixed(2);$('#b-tot').textContent=t+'%';$('#b-amt').textContent=fmt(sal);btn.disabled=!r.ok;
+const l=+Math.abs(r.left).toFixed(2);
+if(r.ok){msg.style.color='var(--ok)';msg.textContent='Split totals 100%. Ready to save.'}
+else if(r.left>0){msg.style.color='var(--warn)';msg.textContent=l+'% (about '+fmt(Math.round(sal*l/100))+') still to allocate.'}
+else{msg.style.color='var(--bad)';msg.textContent='Over by '+l+'%. Reduce a category to reach exactly 100%.'}}
+async function saveSplit(){const{sal,rent,pct,r}=readB();if(r.err||!r.ok)return live();
+try{await api('/months/'+S.month,'PUT',{salary:sal,rent,pct,saved:true});await reload();S.page='Overview';render();toast('Profile split saved')}catch(x){$('#b-msg').style.color='var(--bad)';$('#b-msg').textContent=x.message}}
+/* ---------- reports & savings ---------- */
+function Reports(){const ms=[-5,-4,-3,-2,-1,0].map(n=>shift(S.month,n)),data=ms.map(k=>({k,s:(S.data.months[k]||{}).salary||0,e:spentIn(k).reduce((a,x)=>a+x.amt,0)})),mx=Math.max(1,...data.flatMap(d=>[d.s,d.e])),ex=spentIn(S.month),tot=ex.reduce((a,e)=>a+e.amt,0);
+return `<div class="card"><h3>Salary vs spending</h3><div class="legend"><span><b style="background:var(--acc)"></b>Salary</span><span><b style="background:var(--warn)"></b>Spent</span></div><div class="chart">${data.map(d=>`<div><span><i style="height:${d.s/mx*100}%;background:var(--acc)" title="${fmt(d.s)}"></i><i style="height:${d.e/mx*100}%;background:var(--warn)" title="${fmt(d.e)}"></i></span>${new Date(d.k+'-01T00:00').toLocaleString('en-IN',{month:'short'})}</div>`).join('')}</div></div>
+<div class="card" style="margin-top:18px"><h3>${label(S.month)} by category</h3>${tot?CATS.map((c,i)=>{const v=sumBy(ex,c);return v?`<div style="margin-top:12px"><div class="row sm"><span>${esc(c)}</span><b>${fmt(v)} · ${(v/tot*100).toFixed(1)}%</b></div><div class="bar"><i style="width:${v/tot*100}%;background:${COL[i]}"></i></div></div>`:''}).join(''):'<p class="mut">No expenses recorded this month.</p>'}</div>`}
+function Savings(){const keys=Object.keys(S.data.months).sort().reverse().filter(k=>S.data.months[k].saved),rows=keys.map(k=>({k,...sv(k)})),bal=rows.reduce((a,r)=>a+r.net,0),cur=sv(S.month);
+return `<div class="grid3"><div class="card"><div class="mut sm">Savings balance, all months</div><div class="big ${bal<0?'bad':'ok'}">${fmt(bal)}</div><div class="mut sm">Unused budget counts once a month ends</div></div>${cur?`<div class="card"><div class="mut sm">${label(S.month)}</div><div class="big">${fmt(cur.net)}</div><div class="mut sm">${fmt(cur.unused)} unused ${cur.ended?'added to savings':'will be added at month end'}</div></div>`:''}</div>
+<div class="card"><h3>Month by month</h3><p class="mut sm">Savings is set aside, not spent. Overspending in any category is taken from it, and unused budget is added when the month ends.</p>${rows.length?rows.map(r=>`<div class="tx"><div><b>${label(r.k)}</b><div class="mut sm">Planned ${fmt(r.plan)}, overspent ${fmt(r.over)}, unused ${fmt(r.unused)}${r.ended?'':' (pending)'}</div></div><span></span><b class="${r.net<0?'bad':''}">${fmt(r.net)}</b></div>`).join(''):'<p class="mut">Save a budget split to start tracking savings.</p>'}</div>`}
+function SavingsOld(){const keys=Object.keys(S.data.months).sort().reverse(),m=M(),paid=sumBy(spentIn(S.month),'Savings'),plan=m&&m.saved?m.alloc.Savings:0,all=S.data.expenses.filter(e=>e.cat=='Savings').reduce((a,e)=>a+e.amt,0);
+return `<div class="grid3"><div class="card"><div class="mut sm">Planned this month</div><div class="big">${fmt(plan)}</div></div><div class="card"><div class="mut sm">Saved this month</div><div class="big ok">${fmt(paid)}</div><div class="bar"><i style="width:${plan?Math.min(100,paid/plan*100):0}%;background:var(--ok)"></i></div></div><div class="card"><div class="mut sm">Total saved, all months</div><div class="big">${fmt(all)}</div></div></div>
+<div class="card"><h3>Month by month</h3>${keys.length?keys.map(k=>{const mm=S.data.months[k],p=mm.saved?mm.alloc.Savings:0,s=sumBy(spentIn(k),'Savings');return `<div class="tx"><b>${label(k)}</b><span class="mut sm">Planned ${fmt(p)}</span><b>${fmt(s)}</b></div>`}).join(''):'<p class="mut">Savings appear here once you save a split. Record contributions with the Savings category.</p>'}</div>`}
+/* ---------- settings ---------- */
+function Settings(){return `<div class="card" style="max-width:520px"><h3>Profile</h3><label>Name</label><input id="st-n" value="${esc(S.data.name)}"><label>Email</label><input value="${esc(S.user)}" disabled><div style="margin-top:12px"><button class="btn" onclick="saveName()">Save name</button></div>
+<h3 style="margin-top:26px">Change password</h3><label>Current password</label><input id="pw0" type="password"><label>New password</label><input id="pw1" type="password"><div class="err" id="er"></div><button class="btn" onclick="chPw()">Update password</button>
+<h3 style="margin-top:26px">Your data</h3><p class="mut sm">Saved to your Monthwise account, so it follows you across devices.</p><div class="row" style="justify-content:flex-start"><button class="btn ghost" onclick="exportData()">Export JSON</button><button class="btn red" onclick="wipe(this)">Delete all my data</button><button class="btn ghost" onclick="logout()">Log out</button></div></div>`}
+async function chPw(){if(!pwOk($('#pw1').value))return err(PWMSG);try{await api('/password','POST',{current:$('#pw0').value,password:$('#pw1').value});$('#pw0').value=$('#pw1').value='';err('');toast('Password updated')}catch(x){err(x.message)}}
+function exportData(){const a=document.createElement('a');a.href='data:application/json,'+encodeURIComponent(JSON.stringify(S.data,null,2));a.download='monthwise-data.json';a.click()}
+async function wipe(b){if(b.dataset.arm){try{await api('/data','DELETE');await reload();render();toast('All months and expenses deleted')}catch(x){toast(x.message)}}else{b.dataset.arm=1;b.textContent='Click again to confirm'}}
+/* ---------- boot ---------- */
+if(RESET)render();else api('/me').then(login).catch(()=>render());
+</script></body></html>
