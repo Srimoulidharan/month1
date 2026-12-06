@@ -226,6 +226,6 @@ app.delete('/api/data', auth, h(async (req, res) => {
 }));
 
 app.use('/api', (req, res) => bad(res, 'Not found.', 404));
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'public'), { setHeaders: (res, f) => { if (f.endsWith('sw.js')) res.setHeader('Cache-Control', 'no-cache') } }));
 initDb().then(() => app.listen(PORT, () => console.log(`Monthwise running on port ${PORT}`)))
   .catch(e => { console.error('Could not connect to the database:', e.message); process.exit(1) });
